@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - Aliiny</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{font-family:'Poppins',sans-serif;}
+.service-item:hover .icon-circle{
+  transform:scale(1.1);
+}
+.icon-circle{
+  transition:all .3s ease;
+}
+</style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<header class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b-2 border-yellow-500">
+
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+
+    <!-- Logo -->
+    <a href="index.html" class="flex items-center space-x-3">
+      <img src="assets/logo (1).png" class="h-12 object-contain">
+      <div class="leading-tight">
+        <div class="font-bold text-teal-900 text-lg">Aliiny For</div>
+        <div class="text-sm text-gray-600 -mt-1">Development</div>
+      </div>
+    </a>
+
+    <div class="ml-auto flex items-center space-x-10">
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex space-x-8 font-medium text-gray-700">
+
+        <a href="index.html" class="relative group">
+          <span class="hover:text-teal-900 transition">Home</span>
+          <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        <a href="about.html" class="relative group">
+          <span class="hover:text-teal-900 transition">About</span>
+          <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+        <a href="services.html" class="relative group">
+         <span class="text-teal-900 font-semibold">Services</span>
+         <span class="absolute left-0 -bottom-1 w-full h-0.5 bg-yellow-500"></span>
+        </a>
+
+        <a href="blog.html" class="relative group">
+          <span class="hover:text-teal-900 transition">Blog</span>
+          <span class="absolute left-0 -bottom-1 w-0 h-0.5 bg-yellow-500 transition-all duration-300 group-hover:w-full"></span>
+        </a>
+
+      </nav>
+
+      <!-- CTA -->
+      <a href="contact.html"
+         class="hidden md:inline-block bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-lg transition">
+         Get In Touch
+      </a>
+
+      <!-- Hamburger -->
+      <button id="menu-btn" class="md:hidden text-teal-900 text-3xl">
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+<div id="mobile-menu"
+     class="hidden md:hidden absolute right-0 top-full w-3/4 bg-teal-900 text-white">
+
+  <a href="index.html" class="block px-6 py-4 border-b border-teal-700 hover:text-yellow-400">
+    Home
+  </a>
+
+  <a href="about.html" class="block px-6 py-4 border-b border-teal-700 hover:text-yellow-400">
+    About
+  </a>
+
+  <a href="services.html" class="block px-6 py-4 relative font-semibold text-yellow-400 border-b border-teal-700">
+    Services
+    <span class="absolute left-0 -bottom-0 w-full h-0.5 bg-yellow-500"></span>
+  </a>
+
+  <a href="blog.html" class="block px-6 py-4 border-b border-teal-700 hover:text-yellow-400">
+    Blog
+  </a>
+
+  <a href="contact.html" class="block px-6 py-4 hover:text-yellow-400">
+    Contact
+  </a>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="relative pt-40 pb-24 text-center text-white overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="assets/service/unity.webp" class="w-full h-full object-cover">
+  </div>
+  <div class="absolute inset-0 bg-teal-900/85"></div>
+
+  <div class="relative max-w-4xl mx-auto px-6">
+    <h1 class="text-4xl md:text-5xl font-bold">Our Services</h1>
+    <p class="mt-4 text-lg text-gray-200">
+      Reliable oilfield support solutions delivered with safety, compliance, and efficiency.
+    </p>
+  </div>
+</section>
+
+<!-- ================= DETAILED SERVICES ================= -->
+<section class="py-28 bg-gray-50">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<!-- Service Grid -->
+<div class="grid md:grid-cols-2 lg:grid-cols-2 gap-10">
+
+
+<!-- Service Card -->
+<div class="group bg-white rounded-3xl shadow-lg overflow-hidden border-b-4 border-yellow-400 hover:shadow-2xl hover:-translate-y-2 transition duration-300 flex flex-col h-full">
+
+<img src="assets/service/housecleaning.jpg"
+class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+
+<div class="p-10 bg-teal-900 flex flex-col flex-grow">
+
+<h3 class="text-2xl font-bold text-yellow-400 mb-4">
+Housekeeping Services
+</h3>
+
+<p class="text-gray-100 mb-6">
+Professional cleaning and facility sanitation solutions designed
+for remote camps and operational environments.
+</p>
+
+<ul class="space-y-3 text-white mt-auto">
+
+<li class="flex items-center gap-3">
+<i data-lucide="sparkles" class="w-5 h-5 text-yellow-400"></i>
+Camp accommodation cleaning
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="shirt" class="w-5 h-5 text-yellow-400"></i>
+Laundry services
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="building-2" class="w-5 h-5 text-yellow-400"></i>
+Facility sanitation
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="shield-check" class="w-5 h-5 text-yellow-400"></i>
+HSE compliant standards
+</li>
+
+</ul>
+
+</div>
+</div>
+
+
+<!-- Service Card -->
+<div class="group bg-white rounded-3xl shadow-lg overflow-hidden border-b-4 border-teal-800 hover:shadow-2xl hover:-translate-y-2 transition duration-300 flex flex-col h-full">
+
+<img src="assets/service/cleanwater2.webp"
+class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+
+<div class="p-10 flex flex-col flex-grow">
+
+<h3 class="text-2xl font-bold text-teal-900 mb-4">
+Clean Water Supply
+</h3>
+
+<p class="text-gray-600 mb-6">
+Reliable potable water logistics and distribution services
+for operational sites and workforce camps.
+</p>
+
+<ul class="space-y-3 text-gray-700 mt-auto">
+
+<li class="flex items-center gap-3">
+<i data-lucide="droplets" class="w-5 h-5 text-yellow-500"></i>
+Safe potable water transportation
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="truck" class="w-5 h-5 text-yellow-500"></i>
+Tank filling and distribution
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="clipboard-check" class="w-5 h-5 text-yellow-500"></i>
+Water quality compliance
+</li>
+
+</ul>
+
+</div>
+</div>
+
+
+
+<!-- Service Card -->
+
+<div class="group bg-white rounded-3xl shadow-lg overflow-hidden border-b-4 border-teal-800 hover:shadow-2xl hover:-translate-y-2 transition duration-300 flex flex-col h-full">
+
+<img src="assets/service/vacuumtruck.jpg"
+class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+
+<div class="p-10 flex flex-col flex-grow">
+
+<h3 class="text-2xl font-bold text-teal-900 mb-4">
+Waste Management
+</h3>
+
+<p class="text-gray-600 mb-6">
+Vacuum truck operations and environmentally compliant waste
+management services for industrial operations.
+</p>
+
+<ul class="space-y-3 text-gray-700 mt-auto">
+
+<li class="flex items-center gap-3">
+<i data-lucide="droplets" class="w-5 h-5 text-yellow-500"></i>
+Vacuum truck operations
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="truck" class="w-5 h-5 text-yellow-500"></i>
+Solid & liquid waste collection
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="clipboard-check" class="w-5 h-5 text-yellow-500"></i>
+Environmentally compliant disposal
+</li>
+
+</ul>
+
+</div>
+</div>
+
+
+<!-- Service Card -->
+
+<div class="group bg-white rounded-3xl shadow-lg overflow-hidden border-b-4 border-yellow-400 hover:shadow-2xl hover:-translate-y-2 transition duration-300 flex flex-col h-full">
+
+<img src="assets/service/sewagetank.jpg"
+class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+
+<div class="p-10 bg-teal-900 flex flex-col flex-grow">
+
+<h3 class="text-2xl font-bold text-yellow-400 mb-4">
+Sewage Tanker Services
+</h3>
+
+<p class="text-gray-100 mb-6">
+Safe and regulated sewage transport solutions for camps
+and industrial sanitation systems.
+</p>
+
+<ul class="space-y-3 text-white mt-auto">
+
+<li class="flex items-center gap-3">
+<i data-lucide="droplet" class="w-5 h-5 text-yellow-400"></i>
+Septic tank emptying
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="truck" class="w-5 h-5 text-yellow-400"></i>
+Sewage transportation
+</li>
+
+<li class="flex items-center gap-3">
+<i data-lucide="shield-check" class="w-5 h-5 text-yellow-400"></i>
+Safe disposal compliance
+</li>
+
+</ul>
+
+</div>
+</div>
+
+
+</div>
+</div>
+
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="bg-teal-900 text-white py-20 text-center">
+  <h2 class="text-3xl font-bold mb-4">Need Reliable Field Support?</h2>
+  <p class="text-gray-200 mb-8">Partner with Aliiny for safe and efficient operations.</p>
+  <a href="contact.html"
+     class="bg-yellow-500 hover:bg-yellow-600 text-white px-10 py-3 rounded-lg text-lg transition">
+     Request a Proposal
+  </a>
+</section>
+
+<!-- ================= FULL FOOTER ================= -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-10 border-t border-yellow-500">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+
+    <div>
+      <h3 class="text-white font-semibold text-lg">Aliiny For Development LTD</h3>
+      <p class="mt-4 text-sm">
+        Providing integrated oilfield support services across Unity State and Heglig oilfields with strict HSE compliance.
+      </p>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold mb-4">Services</h4>
+      <ul class="space-y-2 text-sm">
+        <li>Housekeeping Services</li>
+        <li>Clean Water Supply</li>
+        <li>Waste Management</li>
+        <li>Sewage Tanker Services</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold mb-4">Contact</h4>
+      <ul class="space-y-2 text-sm">
+        <li>Unity State & Heglig, South Sudan</li>
+        <li>Email: info@aliiny.com</li>
+        <li>Phone: +211 (0) 920 760 000</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+      <div class="flex space-x-4">
+        <i data-lucide="facebook" class="w-5 h-5 hover:text-yellow-400 cursor-pointer"></i>
+        <i data-lucide="instagram" class="w-5 h-5 hover:text-yellow-400 cursor-pointer"></i>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="text-center text-gray-500 text-sm mt-12">
+    © 2026 Aliiny For Development LTD. All rights reserved.
+  </div>
+</footer>
+
+<script>
+lucide.createIcons();
+</script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const menuBtn = document.getElementById("menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  menuBtn.addEventListener("click", function () {
+    mobileMenu.classList.toggle("hidden");
+  });
+
+});
+
+</script>
+
+</body>
+</html>
