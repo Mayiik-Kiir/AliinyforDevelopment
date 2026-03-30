@@ -15,34 +15,27 @@ html{scroll-behavior:smooth;}
 </style>
 
 <style>
+  body { font-family: 'Poppins', sans-serif; }
 
-.nav-link{
-position:relative;
-}
+  /* Smooth curve transition */
+  .curve {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
 
-.nav-link::after{
-content:'';
-position:absolute;
-left:0;
-bottom:-4px;
-width:0%;
-height:2px;
-background:#facc15;
-transition:0.3s;
-}
+  .curve svg {
+    display: block;
+    width: calc(130% + 1.3px);
+    height: 120px;
+  }
 
-.nav-link:hover::after{
-width:100%;
-}
-
-.active-link{
-font-weight:600;
-}
-
-.active-link::after{
-width:100%;
-}
-
+  .curve .shape-fill {
+    fill: #ffffff;
+  }
 </style>
 
 </head>
@@ -205,31 +198,35 @@ For service inquiries, partnerships, or operational support requests, contact ou
 
 <!-- CONTACT FORM -->
 
-<form class="bg-white p-10 rounded-xl shadow-lg space-y-6">
+<form id="contactForm" class="bg-white p-10 rounded-xl shadow-lg space-y-6">
 
 <h3 class="text-2xl font-bold text-teal-900">
 Send Us a Message
 </h3>
 
 <input
+id="name"
 type="text"
 placeholder="Full Name"
 class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"
 />
 
 <input
+id="email"
 type="email"
 placeholder="Email Address"
 class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"
 />
 
 <input
+id="company"
 type="text"
 placeholder="Company (Optional)"
 class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"
 />
 
 <textarea
+id="message"
 placeholder="Your Message"
 class="w-full p-3 border rounded-lg h-32 focus:outline-none focus:ring-2 focus:ring-yellow-500"
 ></textarea>
@@ -237,7 +234,7 @@ class="w-full p-3 border rounded-lg h-32 focus:outline-none focus:ring-2 focus:r
 <button
 class="bg-yellow-500 text-white px-6 py-3 rounded-lg hover:bg-yellow-400 transition"
 >
-Send Message
+Submit
 </button>
 
 </form>
@@ -359,20 +356,112 @@ Unity State and Heglig.
 
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+
 <script>
+document.addEventListener("DOMContentLoaded", () => {
 
-document.addEventListener("DOMContentLoaded", function () {
-
+  // ================= MENU =================
   const menuBtn = document.getElementById("menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
 
-  menuBtn.addEventListener("click", function () {
-    mobileMenu.classList.toggle("hidden");
+  if (menuBtn && mobileMenu) {
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+  }
+
+  // ================= SUPABASE =================
+  const supabaseClient = supabase.createClient(
+    "https://ttohvfyjxkopfcrgiqlr.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR0b2h2ZnlqeGtvcGZjcmdpcWxyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQwMTU2ODMsImV4cCI6MjA4OTU5MTY4M30.gdx99g_z0RjXDTWZU7Oj1EYto0Boes_gWC-XIRjKagQ"
+  );
+
+  // ================= MODAL =================
+  const modal = document.getElementById("successModal");
+  const closeBtn = document.getElementById("closeModal");
+
+  if (closeBtn && modal) {
+    closeBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    // OPTIONAL: click outside to close
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    });
+  }
+
+  // ================= CONTACT FORM =================
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+
+  let isSubmitting = false;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (isSubmitting) return;
+    isSubmitting = true;
+
+    const full_name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const company = document.getElementById("company").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!full_name || !email || !message) {
+      alert("Please fill all required fields");
+      isSubmitting = false;
+      return;
+    }
+
+    try {
+      const { error } = await supabaseClient
+        .from("contacts")
+        .insert([{ full_name, email, company, message }]);
+
+      if (error) throw error;
+
+      // ✅ SHOW MODAL
+      form.reset();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+    } catch (err) {
+      console.error(err);
+      alert("Failed to send message");
+    }
+
+    isSubmitting = false;
   });
 
 });
-
 </script>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-xl shadow-xl p-8 max-w-md text-center">
+    
+    <h3 class="text-2xl font-bold text-teal-900 mb-4">
+      Message Sent
+    </h3>
+
+    <p class="text-gray-600 mb-6">
+      Your message has been successfully sent. Our team will contact you shortly.
+    </p>
+
+    <button id="closeModal"
+      class="bg-yellow-500 text-white px-6 py-3 rounded-lg hover:bg-yellow-400 transition">
+      OK
+    </button>
+
+  </div>
+</div>
 
 </body>
 </html>
